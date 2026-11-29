@@ -2,34 +2,27 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>歩く犬のアニメーション</title>
+  <title>犬のパラパラ漫画アニメーション</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
     body {
-      background-color: #e5e7eb;
-      overflow-x: hidden;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent;
+      height: 100vh;
+      font-family: sans-serif;
     }
 
-    /* アニメーションの枠（画面幅いっぱい） */
-    .stage {
+    #stage {
       position: relative;
       width: 100%;
-      height: 150px;
+      height: 150px; /* iframeのheight="150"に合わせた高さ */
       overflow: hidden;
     }
 
-    /* 犬の画像 */
     #dog {
       position: absolute;
       bottom: 10px;
-      left: 0;
-      width: 120px; /* 画像の大きさに合わせて調整してください */
+      width: 120px; /* 150pxの高さに収まるサイズ */
       height: auto;
       will-change: transform;
     }
@@ -37,49 +30,67 @@
 </head>
 <body>
 
-  <!-- 犬が歩くステージ -->
-  <div class="stage">
-    <img id="dog" src="dog-run1.png" alt="歩く犬">
+  <div id="stage">
+    <img id="dog" src="dog-run1.png" alt="走る犬">
   </div>
 
   <script>
     const dog = document.getElementById('dog');
 
-    // 交互に切り替える2枚の画像パス
-    const imagePaths = ['dog-run1.png', 'dog-run2.png'];
+    // 切り替える3枚の画像リスト
+    const frames = [
+      'dog-run1.png',
+      'dog-run2.png',
+      'dog-run3.png'
+    ];
 
-    // 切り替え時のチラつきを防ぐための事前読み込み（プリロード）
-    imagePaths.forEach((src) => {
+    let frameIndex = 0;
+    let frameInterval = null;
+    let moveAnimation = null;
+
+    // 画像の事前読み込み（切り替え時のチラつき防止）
+    frames.forEach(src => {
       const img = new Image();
       img.src = src;
     });
 
-    // 1. 0.3秒（300ms）ごとに画像を切り替える処理
-    let currentIndex = 0;
-    setInterval(() => {
-      currentIndex = (currentIndex + 1) % imagePaths.length;
-      dog.src = imagePaths[currentIndex];
-    }, 300);
+    function playDogAnimation() {
+      // 既存のアニメーション・タイマーをリセット
+      if (moveAnimation) moveAnimation.cancel();
+      if (frameInterval) clearInterval(frameInterval);
 
-    // 2. 画面の右端から出現して左端へ消えていく処理
-    const speed = 2; // 移動スピード
-    let posX = window.innerWidth; // スタート位置（画面の右端の外側）
+      frameIndex = 0;
+      dog.src = frames[0];
 
-    function walk() {
-      posX -= speed;
+      // 1. パラパラ漫画（150ミリ秒ごとに画像を1→2→3→1...と切り替え）
+      frameInterval = setInterval(() => {
+        frameIndex = (frameIndex + 1) % frames.length;
+        dog.src = frames[frameIndex];
+      }, 150);
 
-      // 犬の横幅分だけ左端を通り過ぎたら、再び右端の外側へ戻す
-      const dogWidth = dog.offsetWidth || 120;
-      if (posX < -dogWidth) {
-        posX = window.innerWidth;
-      }
+      // 2. 右から左への移動アニメーション（無限ループ）
+      const stageWidth = document.getElementById('stage').offsetWidth;
+      const dogWidth = 120;
+      const startX = stageWidth + dogWidth; // 画面の右外
+      const endX = -dogWidth;               // 画面の左外
 
-      dog.style.transform = `translateX(${posX}px)`;
-      requestAnimationFrame(walk);
+      const keyframes = [
+        { transform: `translateX(${startX}px)` },
+        { transform: `translateX(${endX}px)` }
+      ];
+
+      const options = {
+        duration: 6000,      // 右から左へ通り抜ける時間（6秒）
+        easing: 'linear',    // 一定のスピードで走る
+        iterations: Infinity // 無限ループにする
+      };
+
+      moveAnimation = dog.animate(keyframes, options);
     }
 
-    // アニメーション開始
-    walk();
+    // ページ読み込み時とウィンドウ幅変更時に再生
+    window.addEventListener('load', playDogAnimation);
+    window.addEventListener('resize', playDogAnimation);
   </script>
 
 </body>
