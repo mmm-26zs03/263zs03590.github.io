@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <!-- 外部CSSファイルの読み込み -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="logo">My Portfolio</div>
+
+    <!-- CSSハンバーガーメニューの仕組み -->
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="hamburger-btn" aria-label="メニューを開く">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <!-- メニュー外をクリックした時に閉じるための背景ラベル -->
+    <label for="menu-toggle" class="menu-overlay"></label>
+
+    <!-- ナビゲーションメニュー -->
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="#about">About（自己紹介）</a></li>
+        <li><a href="#works">Works（制作実績）</a></li>
+        <li><a href="#skills">Skills（スキル）</a></li>
+        <li><a href="#contact">Contact（お問い合わせ）</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main>
+    <!-- 自己紹介セクション -->
+    <section id="about">
+      <h1>Welcome to My Portfolio</h1>
+      <p>
+        はじめまして。Web制作・デザインを行っている〇〇と申します。<br>
+        ここに自己紹介文や経歴などを記載します。
+      </p>
+    </section>
+
+    <!-- 制作実績セクション -->
+    <section id="works">
+      <h2>Works（制作実績）</h2>
+      <div class="works-grid">
+        <div class="work-card">
+          <div class="work-thumb">画像イメージ 1</div>
+          <h3>作品タイトル 1</h3>
+          <p>作品の概要や使用した技術などの説明文が入ります。</p>
+        </div>
+        <div class="work-card">
+          <div class="work-thumb">画像イメージ 2</div>
+          <h3>作品タイトル 2</h3>
+          <p>作品の概要や使用した技術などの説明文が入ります。</p>
+        </div>
+        <div class="work-card">
+          <div class="work-thumb">画像イメージ 3</div>
+          <h3>作品タイトル 3</h3>
+          <p>作品の概要や使用した技術などの説明文が入ります。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- スキルセクション -->
+    <section id="skills">
+      <h2>Skills（スキル）</h2>
+      <ul class="skill-list">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>UI/UX Design</li>
+      </ul>
+    </section>
+
+    <!-- お問い合わせセクション -->
+    <section id="contact">
+      <h2>Contact（お問い合わせ）</h2>
+      <p>お仕事のご依頼やご相談は、以下のメールアドレスまでご連絡ください。</p>
+      <p class="contact-email">Email: example@example.com</p>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer>
+    &copy; 2026 My Portfolio. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
