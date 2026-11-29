@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歩く犬のアニメーション</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #e5e7eb;
+      overflow-x: hidden;
+    }
+
+    /* アニメーションの枠（画面幅いっぱい） */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      overflow: hidden;
+    }
+
+    /* 犬の画像 */
+    #dog {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      width: 120px; /* 画像の大きさに合わせて調整してください */
+      height: auto;
+      will-change: transform;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 犬が歩くステージ -->
+  <div class="stage">
+    <img id="dog" src="dog-run1.png" alt="歩く犬">
+  </div>
+
+  <script>
+    const dog = document.getElementById('dog');
+
+    // 交互に切り替える2枚の画像
+    const images = ['dog-run1.png', 'dog-run2.png'];
+    let imageIndex = 0;
+
+    // 1. パラパラ漫画のように画像を切り替える処理（0.25秒ごと）
+    setInterval(() => {
+      imageIndex = (imageIndex + 1) % images.length;
+      dog.src = images[imageIndex];
+    }, 250);
+
+    // 2. 右端から左端へ移動させる処理
+    const speed = 2; // 1フレームあたりの移動ピクセル数
+    let posX = window.innerWidth; // 初期位置：画面の右端の外側
+
+    function walk() {
+      posX -= speed;
+
+      // 犬が完全に画面の左端から消えたら、右端の外側へ戻す
+      const dogWidth = dog.offsetWidth || 120;
+      if (posX < -dogWidth) {
+        posX = window.innerWidth;
+      }
+
+      dog.style.transform = `translateX(${posX}px)`;
+      requestAnimationFrame(walk);
+    }
+
+    // アニメーション開始
+    walk();
+  </script>
+
+</body>
+</html>
