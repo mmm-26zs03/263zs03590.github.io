@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,11 +9,12 @@
   <link rel="stylesheet" href="reset.css">
   <link rel="stylesheet" href="main-style.css">
 </head>
+
 <body>
 
   <!-- ヘッダー -->
   <header>
-    <div class="logo">My Portfolio</div>
+    <div class="logo">ZEN大学用 My Portfolio</div>
 
     <!-- CSSハンバーガーメニューの仕組み -->
     <input type="checkbox" id="menu-toggle">
@@ -30,6 +32,7 @@
       <ul>
         <li><a href="#about">About（自己紹介）</a></li>
         <li><a href="#works">Works（制作実績）</a></li>
+        <li><a href="#course">Course（受講）</a></li>
         <li><a href="#skills">Skills（スキル）</a></li>
         <li><a href="#contact">Slack Contact</a></li>
       </ul>
@@ -38,82 +41,135 @@
 
   <!-- メインコンテンツ -->
   <main>
-    <!-- 自己紹介セクション -->
+    <!-- 自己紹介セクション（左右横並びレイアウト） -->
     <section id="about">
       <h1>Welcome to My Portfolio</h1>
-      <img src="unnamed.png" alt="img" widh="400" height="400" id="plo-main-img">
-      <p>
-        はじめまして。2026年秋入学[なかもと--263zs03590]です。<br>
-        社会人入学で、Webデザインや広告など行っています。<br>
-        ここに自己紹介文や経歴などを記載します。
-      </p>
+
+      <div class="about-flex">
+        <!-- 左側：プロフィール画像と挨拶文 -->
+        <div class="about-left">
+          <img src="unnamed.png" alt="プロフィール画像" width="400" height="400" id="plo-main-img">
+          <p>
+            はじめまして。[なかもと--263zs03590]です。
+          </p>
+        </div>
+
+        <!-- 右側：自己紹介テーブル -->
+        <div class="about-right">
+          <table class="profile-table">
+            <tbody>
+              <tr>
+                <th>所属・学年</th>
+                <td>2026年秋入学（社会人学生）<br>1年</td>
+              </tr>
+              <tr>
+                <th>好きなもの</th>
+                <td>アニメ、動物、読書、建築巡り</td>
+              </tr>
+              <tr>
+                <th>ペット</th>
+                <td>うさぎ！</td>
+              </tr>
+              <tr>
+                <th>休日の過ごし方</th>
+                <td>平日遅くしか帰宅しないので、ZEN大学の学習しています。</td>
+              </tr>
+              <tr>
+                <th>好きな言葉</th>
+                <td>継続は力なり</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
-    <!--動くいぬ-->
-    <section>
-      <iframe src="dog-run/dog_move.html" width="100%" height="200" style="border: none;"></iframe>
-     </section>
-
-    <!--動くUFO-->
-    <section>
-      <iframe src="ufo-move.html" width="100%" height="200" style="border: none;"></iframe>
-     </section>
-
-
-
-    
-    <!-- 制作実績セクション -->
     <section id="works">
-      <h2>Works（受講）</h2>
+      <h2>Works</h2>
+      <p>ベンチャー系企業で、多国籍な社員が多い職場で働いています。<Br>
+        日本語が苦手な方もいるので英語も学習したい内容のひとつ。<br>
+        IT系は詳しいわけではないのでZEN大学で学習したいと考えています。</p>
+
+      <ul>
+        <h4>担当業務</h4>
+        <li>DX（Digital Transformation）</li>
+        <li>セキュリティ対策</li>
+      </ul>
+    </section>
+
+
+    <!-- 動くいぬ・UFO -->
+    <section id="mock-up">
+      <h2>Mock-up（練習）</h2>
+      <p class="section-lead">Webアプリケーション開発1の練習</p>
+      <iframe src="dog-run/dog_move.html" width="100%" height="200" style="border: none;"></iframe>
+      <iframe src="ufo-move.html" width="100%" height="200" style="border: none;"></iframe>
+
+      <h2>練習用GitHub</h2>
+      <a href="https://github.com/mmm-26zs03/263zs03590.github.io" target="_blank" rel="noreferrer">
+        https://github.com/mmm-26zs03/263zs03590.github.io</a>
+    </section>
+
+    <!-- 制作実績セクション -->
+    <section id="course">
+      <h2>Course（受講）</h2>
       <div class="works-grid">
-        
-        <div class="work-card">
-          <div class="work-thumb">
-            <a href="https://syllabus.zen.ac.jp/subjects/2026/INF-2-C1-1030-004" target="_blank" rel="noreferrer">
-            <img src="https://cdn.syllabus.zen.ac.jp/images/subjects/INF-2-C1-1030-004.webp" width="300" height="250" ></a>
-          </div>
-          <h3>Linux概論</h3>
-          <p>作品NONE</p>
-        </div>
-        
-        <div class="work-card">
-          <div class="work-thumb">
-            <a href="https://syllabus.zen.ac.jp/subjects/2026/INF-1-C1-1030-002" target="_blank" rel="noreferrer">
-            <img src="https://cdn.syllabus.zen.ac.jp/images/subjects/INF-1-C1-1030-002.webp" width="300" height="250" ></a>
-          </div>
-          <h3>Webアプリケーション開発1</h3>
-          <p>本WEBサイト</p>
-        </div>
-        
-        <div class="work-card">
-          <div class="work-thumb">
-            <a href="https://syllabus.zen.ac.jp/subjects/2026/INT-1-A1-1030-003" target="_blank" rel="noreferrer">
-            <img src="https://cdn.syllabus.zen.ac.jp/images/subjects/INT-1-A1-1030-003.webp" width="300" height="250" ></a>
-          </div>
-          <h3>ITリテラシー</h3>
-          <p>作品NONE</p>
-        </div>
-        
+
         <div class="work-card">
           <div class="work-thumb">
             <a href="https://syllabus.zen.ac.jp/subjects/2026/INT-1-A1-1030-001" target="_blank" rel="noreferrer">
-            <img src="https://cdn.syllabus.zen.ac.jp/images/subjects/INT-1-A1-1030-001.webp" width="300" height="250" ></a>
+              <img src="https://cdn.syllabus.zen.ac.jp/images/subjects/INT-1-A1-1030-001.webp" alt="アカデミックリテラシー"
+                width="300" height="250">
+            </a>
           </div>
           <h3>アカデミックリテラシー</h3>
           <p>作品NONE</p>
         </div>
 
-        
         <div class="work-card">
           <div class="work-thumb">
-            <a href="https://syllabus.zen.ac.jp/subjects/2026/CAR-1-C1-1030-002" target="_blank" rel="noreferrer">
-            <img src="https://cdn.syllabus.zen.ac.jp/images/subjects/CAR-1-C1-1030-002.webp" width="300" height="250" ></a>
+            <a href="https://syllabus.zen.ac.jp/subjects/2026/INT-1-A1-1030-003" target="_blank" rel="noreferrer">
+              <img src="https://cdn.syllabus.zen.ac.jp/images/subjects/INT-1-A1-1030-003.webp" alt="ITリテラシー" width="300"
+                height="250">
+            </a>
           </div>
-          <h3>英語コミュニケーションⅠ（発音）</h3>
+          <h3>ITリテラシー</h3>
           <p>作品NONE</p>
         </div>
 
-        
+        <div class="work-card">
+          <div class="work-thumb">
+            <a href="https://syllabus.zen.ac.jp/subjects/2026/INF-1-C1-1030-002" target="_blank" rel="noreferrer">
+              <img src="https://cdn.syllabus.zen.ac.jp/images/subjects/INF-1-C1-1030-002.webp" alt="Webアプリケーション開発1"
+                width="300" height="250">
+            </a>
+          </div>
+          <h3>Webアプリケーション開発1</h3>
+          <p>本WEBサイト</p>
+        </div>
+
+        <div class="work-card">
+          <div class="work-thumb">
+            <a href="https://syllabus.zen.ac.jp/subjects/2026/INF-2-C1-1030-004" target="_blank" rel="noreferrer">
+              <img src="https://cdn.syllabus.zen.ac.jp/images/subjects/INF-2-C1-1030-004.webp" alt="Linux概論" width="300"
+                height="250">
+            </a>
+          </div>
+          <h3>Linux概論</h3>
+          <p>作品NONE</p>
+        </div>
+
+        <div class="work-card">
+          <div class="work-thumb">
+            <a href="https://syllabus.zen.ac.jp/subjects/2026/CAR-1-C1-1030-002" target="_blank" rel="noreferrer">
+              <img src="https://cdn.syllabus.zen.ac.jp/images/subjects/CAR-1-C1-1030-002.webp" alt="英語コミュニケーションⅠ"
+                width="300" height="250">
+            </a>
+          </div>
+          <h3>英語コミュニケーションⅠ</h3>
+          <p>（発音）</p>
+        </div>
+
       </div>
     </section>
 
@@ -124,14 +180,15 @@
         <li>HTML5</li>
         <li>CSS3</li>
         <li>JavaScript</li>
-        <li>UI/UX Design</li>
+        <li>Photoshop</li>
+        <li>Illustrator</li>
       </ul>
     </section>
 
     <!-- お問い合わせセクション -->
     <section id="contact">
       <h2>Contact（お問い合わせ）</h2>
-      <p>以下の大学専用のSlackアカウントまでご連絡ください。</p>
+      <p>以下の大学専用のSlackアカウントまでご連絡ください。毎日、確認ができていないので、お返事は気長に数日おまちください。</p>
       <p class="contact-email">263zs03590</p>
     </section>
   </main>
@@ -142,4 +199,5 @@
   </footer>
 
 </body>
+
 </html>
