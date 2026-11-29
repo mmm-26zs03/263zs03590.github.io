@@ -45,24 +45,30 @@
   <script>
     const dog = document.getElementById('dog');
 
-    // 交互に切り替える2枚の画像
-    const images = ['dog-run1.png', 'dog-run2.png'];
-    let imageIndex = 0;
+    // 交互に切り替える2枚の画像パス
+    const imagePaths = ['dog-run1.png', 'dog-run2.png'];
 
-    // 1. パラパラ漫画のように画像を切り替える処理（0.25秒ごと）
+    // 切り替え時のチラつきを防ぐための事前読み込み（プリロード）
+    imagePaths.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+
+    // 1. 0.3秒（300ms）ごとに画像を切り替える処理
+    let currentIndex = 0;
     setInterval(() => {
-      imageIndex = (imageIndex + 1) % images.length;
-      dog.src = images[imageIndex];
-    }, 250);
+      currentIndex = (currentIndex + 1) % imagePaths.length;
+      dog.src = imagePaths[currentIndex];
+    }, 300);
 
-    // 2. 右端から左端へ移動させる処理
-    const speed = 2; // 1フレームあたりの移動ピクセル数
-    let posX = window.innerWidth; // 初期位置：画面の右端の外側
+    // 2. 画面の右端から出現して左端へ消えていく処理
+    const speed = 2; // 移動スピード
+    let posX = window.innerWidth; // スタート位置（画面の右端の外側）
 
     function walk() {
       posX -= speed;
 
-      // 犬が完全に画面の左端から消えたら、右端の外側へ戻す
+      // 犬の横幅分だけ左端を通り過ぎたら、再び右端の外側へ戻す
       const dogWidth = dog.offsetWidth || 120;
       if (posX < -dogWidth) {
         posX = window.innerWidth;
